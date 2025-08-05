@@ -21,7 +21,9 @@ function App() {
   return (
     <div className="App">
       <h1>Timer</h1>
-      <div>{time} seconds</div>
+      <div className={`clock ${isRunning ? "green" : "red"}`}>
+        {time < 10 ? `0${time}` : time}
+      </div>
     </div>
   );
 }
