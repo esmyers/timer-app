@@ -1,23 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from "react";
+import "./App.css";
 
 function App() {
+  const [time, setTime] = useState(45);
+  const [isRunning, setIsRunning] = useState(true);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTime((previousTime) => {
+        if (previousTime === 1) {
+          setIsRunning(!isRunning);
+          return isRunning ? 15 : 45;
+        }
+        return previousTime - 1;
+      });
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [isRunning]);
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h1>Timer</h1>
+      <div>{time} seconds</div>
     </div>
   );
 }
